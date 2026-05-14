@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+    <h1>Login</h1>
+    <p>Use the demo accounts stored in the UserAccount table to sign in.</p>
+
+    {% if error %}
+    <p class="message error">{{ error }}</p>
+    {% endif %}
+
+    <div class="credential-panel">
+        <p><strong>Admin:</strong> admin / admin123</p>
+        <p><strong>Viewer:</strong> viewer / viewer123</p>
+        <p><strong>Student:</strong> student / student123</p>
+    </div>
+
+    <form method="post" action="/login">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" value="{{ username }}" required>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+
+        <button type="submit">Sign In</button>
+    </form>
+{% endblock %}

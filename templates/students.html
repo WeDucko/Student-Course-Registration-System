@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Students{% endblock %}
+{% block content %}
+    <h1>All Students</h1>
+    {% if error %}
+    <p>{{ error }}</p>
+    {% endif %}
+    <form method="get" action="/students">
+        <label for="name">Name contains:</label>
+        <input type="text" id="name" name="name" value="{{ name_filter }}">
+
+        <label for="major">Major contains:</label>
+        <input type="text" id="major" name="major" value="{{ major_filter }}">
+
+        <button type="submit">Search</button>
+        <a href="/students">Clear Filters</a>
+    </form>
+    <p>Showing {{ students|length }} student(s).</p>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Major</th>
+            <th>Email</th>
+        </tr>
+        {% for student in students %}
+        <tr>
+            <td>{{ student[0] }}</td>
+            <td>{{ student[1] }}</td>
+            <td>{{ student[2] }}</td>
+            <td>{{ student[3] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <a href="/">Back to Home</a>
+{% endblock %}

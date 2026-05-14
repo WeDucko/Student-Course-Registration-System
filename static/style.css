@@ -1,0 +1,159 @@
+:root {
+	--bg: #f6f7fb;
+	--panel: #ffffff;
+	--text: #1f2937;
+	--muted: #6b7280;
+	--line: #d1d5db;
+	--accent: #0f766e;
+	--accent-hover: #0a5b55;
+	--radius: 10px;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+	background: var(--bg);
+	color: var(--text);
+	line-height: 1.45;
+}
+
+header {
+	background: linear-gradient(135deg, #0f766e, #155e75);
+	color: #ffffff;
+	padding: 20px 24px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+header h1 {
+	margin: 0;
+	font-size: 1.5rem;
+}
+
+nav {
+	display: flex;
+	gap: 14px;
+	align-items: center;
+	margin-top: 10px;
+	flex-wrap: wrap;
+}
+
+header nav a,
+header nav span {
+	color: #ffffff;
+}
+
+main {
+	max-width: 980px;
+	margin: 22px auto;
+	padding: 20px;
+	background: var(--panel);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+}
+
+h1,
+h2,
+h3 {
+	margin-top: 0;
+	color: #0b3a53;
+}
+
+a {
+	color: var(--accent);
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+form {
+	margin: 14px 0 18px;
+	padding: 14px;
+	background: #f8fafc;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+}
+
+label {
+	font-weight: 600;
+	margin-right: 6px;
+}
+
+input,
+select,
+button {
+	font: inherit;
+	padding: 8px 10px;
+	margin: 4px 8px 8px 0;
+	border: 1px solid var(--line);
+	border-radius: 7px;
+}
+
+button {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: #ffffff;
+	cursor: pointer;
+}
+
+button:hover {
+	background: var(--accent-hover);
+	border-color: var(--accent-hover);
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-top: 10px;
+}
+
+th,
+td {
+	border: 1px solid var(--line);
+	padding: 10px;
+	text-align: left;
+}
+
+th {
+	background: #eaf2f7;
+}
+
+tr:nth-child(even) {
+	background: #fafcff;
+}
+
+p {
+	margin: 10px 0;
+}
+
+.message.error {
+	color: #b91c1c;
+	font-weight: 600;
+}
+
+.credential-panel {
+	padding: 12px 14px;
+	margin: 12px 0;
+	background: #ecfeff;
+	border: 1px solid #99f6e4;
+	border-radius: var(--radius);
+}
+
+@media (max-width: 700px) {
+	main {
+		margin: 10px;
+		padding: 14px;
+	}
+
+	input,
+	select,
+	button {
+		width: 100%;
+		margin-right: 0;
+	}
+}

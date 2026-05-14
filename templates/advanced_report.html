@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Advanced Report{% endblock %}
+{% block content %}
+    <h1>Courses Meeting Minimum Enrollment (HAVING)</h1>
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="get" action="/advanced_report">
+        <label for="min_count">Minimum enrollment count:</label>
+        <input type="text" id="min_count" name="min_count" value="{{ min_count }}">
+        <button type="submit">Run Report</button>
+    </form>
+
+    <table border="1">
+        <tr>
+            <th>Course ID</th>
+            <th>Course Title</th>
+            <th>Enrollment Count</th>
+        </tr>
+        {% for row in report_rows %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <a href="/">Back to Home</a>
+{% endblock %}

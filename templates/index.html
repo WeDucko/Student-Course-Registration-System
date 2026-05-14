@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+    <p>You are signed in as <strong>{{ current_user.username }}</strong> with the <strong>{{ current_user.role }}</strong> role.</p>
+
+    <h3>All Details</h3>
+    {% if current_role != "student" %}
+    <a href="/students">View Students</a>
+    <br>
+    {% endif %}
+    <a href="/courses">View Courses</a>
+    <br>
+    <a href="/enrollment">View Enrollments</a>
+    <br>
+    <a href="/enrollment_details">View Enrollment Details</a>
+    <br>
+    <a href="/enrollment_summary">View Enrollment Summary</a>
+    <br>
+    <a href="/top_courses">View Top Courses</a>
+    <br>
+    <a href="/advanced_report">View Advanced Report</a>
+    <br>
+    <br>
+    {% if current_role == "admin" %}
+    <h3> Add Details</h3>
+    <a href="/add_student">Add Student</a>
+    <br>
+    <a href="/add_course">Add Course</a>
+    <br>
+    <a href="/add_enrollment">Add Enrollment</a>
+    <br>
+    <a href="/update_student">Update Student</a>
+    <br>
+    <br>
+    <h3>Delete Details</h3>
+    <a href="/delete_student">Delete Student</a>
+    <br>
+    <a href="/delete_course">Delete Course</a>
+    <br>
+    <a href="/delete_enrollment">Delete Enrollment</a>
+    {% elif current_role == "student" %}
+    <h3>Student Actions</h3>
+    <a href="/update_student">Update Student</a>
+    <br>
+    <a href="/add_enrollment">Add Enrollment</a>
+    <br>
+    <a href="/delete_enrollment">Delete Enrollment</a>
+    {% else %}
+    <h3>Admin Only</h3>
+    <p>Viewer accounts can browse reports and records. Student accounts can update student and manage enrollments. Admin accounts can add, update, and delete all data.</p>
+    {% endif %}
+{% endblock %}

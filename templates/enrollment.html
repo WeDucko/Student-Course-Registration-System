@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Enrollments{% endblock %}
+{% block content %}
+    <h1>All Enrollments</h1>
+    {% if error %}
+    <p>{{ error }}</p>
+    {% endif %}
+    <form method="get" action="/enrollment">
+        <label for="student_id">Student ID:</label>
+        <input type="text" id="student_id" name="student_id" value="{{ student_id_filter }}">
+
+        <label for="course_id">Course ID:</label>
+        <input type="text" id="course_id" name="course_id" value="{{ course_id_filter }}">
+
+        <button type="submit">Search</button>
+        <a href="/enrollment">Clear Filters</a>
+    </form>
+    <table border ="1">
+        <tr>
+            <th>Student ID</th>
+            <th>Course ID</th>
+            <th>Semester</th>
+            <th>Enrollment Date</th>
+        </tr>
+        {% for enrollment in enrollments %}
+        <tr>
+            <th>{{enrollment[0]}}</th>
+            <th>{{enrollment[1]}}</th>
+            <th>{{enrollment[2]}}</th>
+            <th>{{enrollment[3]}}</th>
+        </tr>
+        {%endfor%}
+    </table>
+    <br>
+    <a href="/"> Back To Home</a>
+{% endblock %}

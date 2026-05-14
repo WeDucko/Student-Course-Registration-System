@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Courses{% endblock %}
+{% block content %}
+    <h1>All Courses</h1>
+    {% if error %}
+    <p>{{ error }}</p>
+    {% endif %}
+    <form method="get" action="/courses">
+        <label for="name">Title contains:</label>
+        <input type="text" id="name" name="name" value="{{ name_filter }}">
+
+        <label for="department">Department contains:</label>
+        <input type="text" id="department" name="department" value="{{ department_filter }}">
+
+        <button type="submit">Search</button>
+        <a href="/courses">Clear Filters</a>
+    </form>
+    <table border ="1">
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Credits</th>
+            <th>Department</th>
+        </tr>
+        {% for course in courses %}
+        <tr>
+            <th>{{course[0]}}</th>
+            <th>{{course[1]}}</th>
+            <th>{{course[2]}}</th>
+            <th>{{course[3]}}</th>
+        </tr>
+        {%endfor%}
+    </table>
+    <br>
+    <a href="/"> Back To Home</a>
+{% endblock %}

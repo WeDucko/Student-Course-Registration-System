@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Enrollment Summary{% endblock %}
+{% block content %}
+    <h1>Enrollment Summary</h1>
+    {% if error %}
+    <p>{{ error }}</p>
+    {% endif %}
+    <table border="1">
+        <tr>
+            <th>Course Title</th>
+            <th>Enrollment Count</th>
+        </tr>
+        {% for enrollment in enrollment_summary %}
+        <tr>
+            <td>{{ enrollment[0] }}</td>
+            <td>{{ enrollment[1] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <a href="/">Back to Home</a>
+{% endblock %}
